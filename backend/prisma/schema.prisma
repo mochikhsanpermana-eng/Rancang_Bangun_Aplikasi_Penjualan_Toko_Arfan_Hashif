@@ -1,0 +1,66 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  nama      String
+  username  String   @unique
+  password  String
+  role      String   @default("KASIR")
+  createdAt DateTime @default(now())
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  nama     String    @unique
+  products Product[]
+}
+
+model Product {
+  id                 Int                 @id @default(autoincrement())
+  kodeBarang         String              @unique
+  namaBarang         String
+  satuan             String              @default("Pcs")
+  stokSistem         Int                 @default(0)
+  stokFisik          Int                 @default(0)
+  hpp                Int                 @default(0)
+  hargaJual          Int                 @default(0)
+  imageUrl           String?
+  categoryId         Int
+  category           Category            @relation(fields: [categoryId], references: [id])
+  transactionDetails TransactionDetail[]
+  createdAt          DateTime            @default(now())
+  updatedAt          DateTime            @updatedAt
+}
+
+model Transaction {
+  id            Int                 @id @default(autoincrement())
+  noNota        String              @unique
+  kasirName     String
+  paymentMethod String              @default("TUNAI")
+  subtotalHarga Int                 @default(0)
+  diskon        Int                 @default(0)
+  pajak         Int                 @default(0)
+  totalHarga    Int
+  uangBayar     Int
+  uangKembali   Int
+  createdAt     DateTime            @default(now())
+  details       TransactionDetail[]
+}
+
+model TransactionDetail {
+  id            Int         @id @default(autoincrement())
+  transactionId Int
+  transaction   Transaction @relation(fields: [transactionId], references: [id], onDelete: Cascade)
+  productId     Int
+  product       Product     @relation(fields: [productId], references: [id])
+  qty           Int
+  hargaSatuan   Int
+  subTotal      Int
+}

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment & kredensial database (WAJIB diabaikan)
+.env
+.env.*
+!.env.example
+frontend/.env
+backend/.env
+
+# Hasil build & log
+dist/
+frontend/dist/
+*.log
+.DS_Store
+Thumbs.db
+# Database SQLite lokal
+*.db
+*.db-journal
