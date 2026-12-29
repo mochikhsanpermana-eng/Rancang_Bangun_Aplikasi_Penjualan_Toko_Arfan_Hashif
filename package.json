@@ -1,7 +1,7 @@
 {
   "name": "rancang-bangun-aplikasi-penjualan-toko-arfan-hashif",
   "private": true,
-  "version": "2.1.0",
+  "version": "3.2.0",
   "scripts": {
     "dev:backend": "pnpm --filter backend dev",
     "dev:frontend": "pnpm --filter frontend dev",

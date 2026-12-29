@@ -19,7 +19,7 @@ export default function QrisDinamisModal({
   onClose,
   onConfirmPaidAndPrint,
   isProcessing = false,
-  qrisImagePath = "/images/qris-toko.jpeg",
+  qrisImagePath = `${import.meta.env.BASE_URL}images/qris-toko.jpeg`,
   merchantName = "TOKO ARFAN HASHIF STATIONERY",
   nmid = "ID1026475711903",
   rekeningTujuan = "Mandiri: 1310015617766 (a.n. E Setyadi Permana)",

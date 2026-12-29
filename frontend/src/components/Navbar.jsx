@@ -9,7 +9,7 @@ import {
   LogOut,
 } from "lucide-react";
 
-const APP_VERSION = "2.1.0";
+const APP_VERSION = "3.2.0";
 
 export default function Navbar({
   currentUser,

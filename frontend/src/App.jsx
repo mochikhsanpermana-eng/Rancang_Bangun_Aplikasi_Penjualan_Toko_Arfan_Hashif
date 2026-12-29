@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { UserPlus, CheckCircle2 } from "lucide-react";
 import api from "./services/api";
 import { getUiTokens } from "./utils/theme";
 import {
@@ -15,7 +14,6 @@ import { RestockModal, EditProductModal } from "./components/InventoryModals";
 
 // Halaman Menu Terpisah (.jsx masing-masing)
 import LoginPage from "./pages/LoginPage";
-import RegisterPage from "./pages/RegisterPage";
 import PosPage from "./pages/PosPage";
 import InventoryPage from "./pages/InventoryPage";
 import LaporanPage from "./pages/LaporanPage";
@@ -38,7 +36,6 @@ export default function App() {
     return saved ? JSON.parse(saved) : null;
   });
   const [authView, setAuthView] = useState("login"); // "login" | "register"
-  const [registeredBanner, setRegisteredBanner] = useState("");
   const [tab, setTab] = useState("pos");
   const [isOfflineDemo, setIsOfflineDemo] = useState(false);
 
@@ -85,7 +82,7 @@ export default function App() {
     }
   }, [currentUser]);
 
-  // Shortcut Escape untuk menutup modal aktif atau kembali dari halaman daftar
+  // Shortcut Escape untuk menutup modal aktif atau kembali dari form daftar
   useEffect(() => {
     const handleEsc = (e) => {
       if (e.key === "Escape") {
@@ -107,7 +104,6 @@ export default function App() {
   const handleLoginSuccess = (loggedUser, offline = false) => {
     setCurrentUser(loggedUser);
     setIsOfflineDemo(offline);
-    setRegisteredBanner("");
     setAuthView("login");
     localStorage.setItem("arfan_pos_user", JSON.stringify(loggedUser));
     setTab("pos");
@@ -236,69 +232,21 @@ export default function App() {
     }
   };
 
-  // Tautan Halaman Pendaftaran & Login jika belum masuk
+  // Halaman Login & Daftar Terpadu v3.2.0 (animasi gelombang tanpa unmount)
   if (!currentUser) {
-    if (authView === "register") {
-      return (
-        <RegisterPage
-          onBackToLogin={() => setAuthView("login")}
-          onRegisterSuccess={(newUser) => {
-            setUsersList((prev) => [...prev, { id: Date.now(), ...newUser }]);
-            setRegisteredBanner(
-              `Akun @${newUser.username} berhasil dibuat. Pilih tab Kasir untuk masuk.`,
-            );
-          }}
-          darkMode={darkMode}
-          ui={ui}
-        />
-      );
-    }
-
     return (
-      <div className="relative">
-        <LoginPage
-          onLoginSuccess={handleLoginSuccess}
-          setIsOfflineDemo={setIsOfflineDemo}
-          onOpenRegister={() => {
-            setRegisteredBanner("");
-            setAuthView("register");
-          }}
-          darkMode={darkMode}
-          setDarkMode={setDarkMode}
-          ui={ui}
-        />
-
-        {/* Bar Akses Pendaftaran Akun Baru (Non-Super Admin) */}
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[calc(100%-2rem)] max-w-md space-y-2">
-          {registeredBanner && (
-            <div className="px-3.5 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold shadow-lg flex items-center gap-2">
-              <CheckCircle2 size={16} className="shrink-0" />
-              <span>{registeredBanner}</span>
-            </div>
-          )}
-
-          <div
-            className={`px-4 py-2.5 rounded-2xl border shadow-lg backdrop-blur-md flex items-center justify-between gap-3 text-xs ${
-              darkMode
-                ? "bg-[#1A1D24]/95 border-[#2A2F37] text-slate-200"
-                : "bg-white/95 border-slate-200 text-slate-700"
-            }`}
-          >
-            <span>Belum punya akun kasir?</span>
-            <button
-              type="button"
-              onClick={() => {
-                setRegisteredBanner("");
-                setAuthView("register");
-              }}
-              className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold inline-flex items-center gap-1.5 transition cursor-pointer"
-            >
-              <UserPlus size={14} />
-              <span>Buat Akun Baru</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <LoginPage
+        authMode={authView}
+        onAuthModeChange={setAuthView}
+        onLoginSuccess={handleLoginSuccess}
+        onRegisterSuccess={(newUser) => {
+          setUsersList((prev) => [...prev, { id: Date.now(), ...newUser }]);
+        }}
+        setIsOfflineDemo={setIsOfflineDemo}
+        darkMode={darkMode}
+        setDarkMode={setDarkMode}
+        ui={ui}
+      />
     );
   }
 
